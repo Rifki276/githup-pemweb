@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kegiatan & Jadwal - Engineering Growth</title>
+    <link
+      rel="icon"
+      href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png"
+      type="image/png"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      .dashboard-container {
+        min-height: 100vh;
+        background: var(--light-bg);
+      }
+
+      .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem 5%;
+      }
+
+      .dashboard-header h1 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .dashboard-nav {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .dashboard-nav a {
+        padding: 0.7rem 1.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s;
+      }
+
+      .dashboard-nav a:hover,
+      .dashboard-nav a.active {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .activities-content {
+        padding: 3rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .filter-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.7rem 1.5rem;
+        border: 2px solid #e2e8f0;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary-blue);
+        color: white;
+        border-color: var(--primary-blue);
+      }
+
+      .activities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .activity-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .activity-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .activity-header {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .activity-category {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .activity-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .activity-body {
+        padding: 1.5rem;
+      }
+
+      .activity-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-light);
+      }
+
+      .activity-description {
+        color: var(--text-dark);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .register-btn {
+        width: 100%;
+        padding: 0.8rem;
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .register-btn:hover {
+        background: #1d4ed8;
+      }
+
+      .register-btn.registered {
+        background: var(--primary-green);
+      }
+
+      .register-btn.registered:hover {
+        background: #059669;
+      }
+
+      .logout-btn {
+        padding: 0.7rem 1.5rem;
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+
+      .my-activities-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .my-activities-section h2 {
+        margin-bottom: 1.5rem;
+      }
+
+      .my-activity-item {
+        padding: 1rem;
+        background: var(--light-bg);
+        border-radius: 8px;
+        margin-bottom: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .unregister-btn {
+        padding: 0.5rem 1rem;
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .unregister-btn:hover {
+        background: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>
+            <h1>Kegiatan & Jadwal</h1>
+            <p>Jelajahi dan daftar kegiatan fakultas</p>
+          </div>
+          <button class="logout-btn" onclick="logout()">Keluar</button>
+        </div>
+        <div class="dashboard-nav">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="profile.html">Profil Saya</a>
+          <a href="activities.html" class="active">Kegiatan</a>
+          <a href="index.html">Beranda</a>
+        </div>
+      </div>
+
+      <div class="activities-content">
+        <div class="my-activities-section">
+          <h2>Kegiatan Saya 📅</h2>
+          <div id="myActivitiesList"></div>
+        </div>
+
+        <div class="filter-section">
+          <button class="filter-btn active" onclick="filterActivities('all')">
+            Semua
+          </button>
+          <button class="filter-btn" onclick="filterActivities('workshop')">
+            Workshop
+          </button>
+          <button class="filter-btn" onclick="filterActivities('seminar')">
+            Seminar
+          </button>
+          <button class="filter-btn" onclick="filterActivities('kompetisi')">
+            Kompetisi
+          </button>
+          <button class="filter-btn" onclick="filterActivities('pelatihan')">
+            Pelatihan
+          </button>
+        </div>
+
+        <div class="activities-grid" id="activitiesGrid"></div>
+      </div>
+    </div>
+
+    <script src="activities.js"></script>
+  </body>
+</html>
